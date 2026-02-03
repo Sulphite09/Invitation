@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Let’s Celebrate ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-gradient: linear-gradient(135deg, #ffe6f0 0%, #fff0f5 100%);
+  --card: #ffffff;
+  --text: #4a3f3f;
+  --accent: #f2b6c6;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text);
+  overflow: hidden;
+}
+.container {
+  display: flex;
+  width: 600vw; /* 6 sections */
+  height: 100vh;
+  transition: transform 0.8s ease-in-out;
+}
+section {
+  flex: 0 0 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  position: relative;
+}
+.card {
+  background: var(--card);
+  border-radius: 28px;
+  padding: 48px 36px;
+  text-align: center;
+  max-width: 480px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.08), inset 0 0 0 1px rgba(0,0,0,0.04);
+  opacity: 0;
+  transform: scale(0.95) translateY(30px);
+  transition: all 0.8s ease;
+}
+.card.active {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+.divider {
+  width: 60px;
+  height: 1px;
+  background: var(--accent);
+  margin: 22px auto;
+}
+p { font-size: 1rem; line-height: 1.6; margin-bottom: 14px; }
+.details p { margin: 8px 0; }
+iframe {
+  width: 100%; height: 280px; border:none; border-radius:24px; filter: grayscale(100%) contrast(90%);
+  margin-top:20px; box-shadow:0 20px 60px rgba(0,0,0,0.12);
+}
+/* FLOATING EMOJIS */
+.emoji {
+  position: absolute;
+  font-size: 22px;
+  opacity: 0.6;
+  animation: floatUp linear infinite;
+  pointer-events: none;
+}
+@keyframes floatUp { from { transform: translateY(110vh) rotate(0deg); } to { transform: translateY(-120vh) rotate(360deg); } }
+/* RESPONSIVE */
+@media (max-width:500px){ .card { padding:36px 24px;} h1{font-size:1.8rem;} }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- 1: You’re Invited -->
+  <section><div class="card active">
+    <h1>💌 You’re Invited 💌</h1>
+    <div class="divider"></div>
+    <p>It’s Safi's birthday! I want Maryam and Habiba to come and celebrate with me 💖</p>
+  </div></section>
+
+  <!-- 2: Let’s Celebrate -->
+  <section><div class="card">
+    <h1>Let’s Celebrate ✨</h1>
+    <div class="divider"></div>
+    <p>Just a little birthday moment with laughter, fun, and good vibes 🎂</p>
+  </div></section>
+
+  <!-- 3: The Vibe -->
+  <section><div class="card">
+    <h1>The Vibe 🎉</h1>
+    <div class="divider"></div>
+    <p>Soft music, lots of laughs, and some birthday magic 🧁</p>
+    <p>It wouldn’t be the same without you 💕</p>
+  </div></section>
+
+  <!-- 4: Party Details -->
+  <section><div class="card">
+    <h1>Party Details 🗓</h1>
+    <div class="divider"></div>
+    <div class="details">
+      <p>🗓 Monday, 09 Feburary 2026</p>
+      <p>🕖 2:00 PM onwards</p>
+      <p>📍 Pearl Continental Hotel, Lahore</p>
+    </div>
+  </div></section>
+
+  <!-- 5: Location -->
+  <section><div class="card">
+    <h1>Location 📍</h1>
+    <div class="divider"></div>
+    <iframe src="https://www.google.com/maps?q=Government+College+University+Faisalabad&output=embed"></iframe>
+  </div></section>
+
+  <!-- 6: Closing -->
+  <section><div class="card">
+    <h1>Can’t Wait 💖</h1>
+    <div class="divider"></div>
+    <p>Looking forward to celebrating together and making it a birthday to remember ✨</p>
+  </div></section>
+</div>
+
+<script>
+// Swipe / horizontal navigation
+let currentIndex = 0;
+const container = document.querySelector('.container');
+const cards = document.querySelectorAll('.card');
+function updateSection(index){
+  container.style.transform = `translateX(-${index*100}vw)`;
+  cards.forEach((c,i)=> c.classList.toggle('active', i===index));
+}
+
+// Desktop: arrow keys
+window.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight'){ currentIndex=Math.min(currentIndex+1,cards.length-1); updateSection(currentIndex); }
+  if(e.key==='ArrowLeft'){ currentIndex=Math.max(currentIndex-1,0); updateSection(currentIndex); }
+});
+
+// Mobile swipe
+let startX=0;
+let endX=0;
+window.addEventListener('touchstart', e=>{ startX=e.touches[0].clientX; });
+window.addEventListener('touchend', e=>{
+  endX=e.changedTouches[0].clientX;
+  if(startX-endX>50){ currentIndex=Math.min(currentIndex+1,cards.length-1); updateSection(currentIndex);}
+  if(endX-startX>50){ currentIndex=Math.max(currentIndex-1,0); updateSection(currentIndex);}
+});
+
+// Floating emojis
+const emojis = ["🎂","🎈","✨","🎉","💖","🧁"];
+function createEmoji(){
+  const e = document.createElement("div");
+  e.className="emoji";
+  e.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.animationDuration=8+Math.random()*10+"s";
+  e.style.fontSize=16+Math.random()*24+"px";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),20000);
+}
+setInterval(createEmoji,400);
+</script>
+
+</body>
+</html>
